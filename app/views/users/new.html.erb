@@ -13,7 +13,7 @@
     <input type="submit" value="submit">
 </form> -->
 
-<%= form_tag("/users", method: "post") do %>
+<!-- <%= form_tag("/users", method: "post") do %>
     <%= label_tag(:username, "Username:") %>
     <%= text_field_tag(:username) %>
 
@@ -24,4 +24,17 @@
     <%= password_field_tag(:password) %>
 
     <%= submit_tag("Submit") %>
+<% end %> -->
+
+<%= form_with model: @user do |form| %>
+    <%= form.label :username %>
+    <%= form.text_field :username, placeholder: "Example123" %>
+
+    <%= form.label :email %>
+    <%= form.email_field :email, placeholder: "example@bar.com" %>
+
+    <%= form.label :password %>
+    <%= form.password_field :password, placeholder: "Password123" %>
+
+    <%= form.submit %>
 <% end %>
